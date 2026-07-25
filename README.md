@@ -68,6 +68,37 @@ no framework):
 22 assertions, all passing. If you change `network.js`, the suite re-derives every
 expectation except the two hand-solved cases — those pin the math itself.
 
+## Part two: the queue
+
+**Live: [bpachter.github.io/headroom/queue](https://bpachter.github.io/headroom/queue/)**
+
+Headroom answers one screening question in isolation. It doesn't answer the question that
+actually eats years in a real interconnection process: what happens to the twenty projects
+already waiting when you show up? [`queue/`](queue/) adds that — the same synthetic network,
+the same `engine.js` screen, called once per project in arrival order instead of once in
+isolation. Order alone can flip which of two identical requests gets the grid.
+
+It also models the one real, current policy lever in US interconnection reform: **serial vs.
+cluster study**. Serial (the historical default) studies requests strictly in order — whoever
+triggers a shared network upgrade pays for it alone, even though everyone else stuck behind
+the same constraint benefits for free once it's built. Cluster studies — the core of **FERC
+Order 2023** — study everyone currently blocked on the same constraint together and split the
+cost. Flip the toggle on a blocked request and watch the allocated cost and modeled wait both
+drop.
+
+Queue composition (which buses have how many waiting projects, what they ask for) is
+invented, same as the rest of the network. What's real is the calibration: total capacity in
+US interconnection queues, completion/withdrawal rates, time-in-queue trends, and network
+upgrade costs are all cited to [LBNL's "Queued Up: 2026 Edition"](https://emp.lbl.gov/queues)
+— see [`data/queue_stats.json`](data/queue_stats.json) for the full figures and sources.
+Two of the headline numbers: only **13%** of capacity that has requested interconnection
+since 2000 has ever reached commercial operation (75% withdrew), and the median project now
+waits **5.1 years** from request to operation, up from 22 months in 2008.
+
+Validated the same way as the root engine (`node test/queue.test.js`) — hand-solvable
+networks proving that queue order can flip a pass/fail verdict, that upgrade sizing is exact
+rather than searched, and that serial vs. cluster cost-allocation arithmetic is correct.
+
 ## Architecture
 
 ```
@@ -76,6 +107,14 @@ network.js       the synthetic 14-bus system — the only "data" in the repo
 engine.js        pure math: solve / ptdf / headroom / connectivity  (UMD, no DOM)
 app.js           canvas renderer + interaction; consumes engine output
 test/engine.test.js   validation suite (node, zero deps)
+
+queue/                the interconnection queue (part two — see above)
+  index.html           page shell, reuses ../network.js + ../engine.js
+  queue-network.js      the seeded 20-project queue (arrival order, invented)
+  queue-engine.js        orchestration: order, upgrade sizing, serial/cluster cost split
+  queue-app.js            canvas renderer + interaction, mirrors ../app.js conventions
+data/queue_stats.json  real LBNL "Queued Up" figures the queue is calibrated against
+test/queue.test.js    validation suite for the queue-orchestration layer
 ```
 
 `engine.js` is deliberately DOM-free and identical in the browser and under node — the

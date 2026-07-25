@@ -115,6 +115,10 @@
   .foot a{color:inherit}
   .foot a:hover{color:var(--color-accent)}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  /* dense segmented buttons read fine at desktop pointer precision but sit
+     under the ~40-44px touch-target guideline for a finger — widen the hit
+     area on phones without changing how the control looks otherwise. */
+  @media (max-width:640px){.segbtn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px}}
 </style>
 </head>
 <body>
@@ -189,6 +193,7 @@
 
   <footer class="foot">
     <span>© 2026 Benjamin Pachter</span>
+    <a href="queue/">The interconnection queue →</a>
     <a href="https://github.com/bpachter/headroom">Source + tests</a>
     <a href="https://bpachter.github.io/case-studies.html">Case studies</a>
     <a href="https://bpachter.github.io/">Portfolio</a>

@@ -300,13 +300,13 @@
   var STORY = {
     headroom: 'Headroom is the largest new load a bus can take before some line somewhere exceeds its rating. It is not a property of the bus alone — it depends on every generator, every line, and everyone else’s load. Watch the numbers under every bus change when you energize a datacenter at just one of them.',
     n1: 'Utilities plan for the grid to survive the loss of any single element — the N-1 criterion. A line you never see fail still constrains you, because the system must be safe the day it does. Toggle N-1 off and watch headroom balloon: that optimism is exactly what the real grid is not allowed to assume.',
-    queue: 'When a request exceeds screened headroom, it does not get a no — it gets a queue position and an upgrade study: which lines must be rebuilt, who pays, in what order ahead of everyone else asking. That process, multiplied by thousands of requests, is why interconnection takes years. Fast screening cannot remove the queue, but it can stop infeasible requests from ever entering it.',
+    queue: 'When a request exceeds screened headroom, it does not get a no — it gets a queue position and an upgrade study: which lines must be rebuilt, who pays, in what order ahead of everyone else asking. That process, multiplied by thousands of requests, is why interconnection takes years. Fast screening cannot remove the queue, but it can stop infeasible requests from ever entering it. <a href="queue/">See what the queue itself does →</a>',
     synthetic: 'Everything here is synthetic — fourteen invented buses, invented impedances, invented ratings, shaped only to make the physics legible. The method is the real part: B-θ DC power flow, PTDF sensitivities, and an N-1 contingency sweep, the same screening math used in practice, validated against hand-solved cases in this repo’s test suite.',
   };
   document.querySelectorAll('.story-chip').forEach(function (btn) {
     btn.addEventListener('click', function () {
       document.querySelectorAll('.story-chip').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-      document.getElementById('storyText').textContent = STORY[btn.getAttribute('data-s')];
+      document.getElementById('storyText').innerHTML = STORY[btn.getAttribute('data-s')];
     });
   });
 

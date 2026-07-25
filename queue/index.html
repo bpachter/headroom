@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Interconnection Queue — Headroom</title>
+<meta name="description" content="Order determines outcome. The same synthetic grid as Headroom, but with a queue: drop a datacenter behind twenty already-waiting projects and watch position, not just physics, decide who connects — and what a shared upgrade costs when studied alone versus together.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0e14'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%232dd4bf' text-anchor='middle'%3EBP%3C/text%3E%3C/svg%3E">
+<script>try{if(localStorage.getItem('bp-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Industry design tokens (matches bpachter.github.io + Headroom root page) */
+  :root{
+    --color-bg:#f2f2f3; --color-surface:#e9e9ea; --color-text:#1d1f20;
+    --color-accent:#5980a6;
+    --color-divider:color-mix(in srgb,#1d1f20 16%,transparent);
+    --color-accent-100:#eef6ff; --color-accent-600:#597ea3; --color-accent-700:#416180; --color-accent-800:#2c455d;
+    --font-heading:"Barlow Condensed",system-ui,sans-serif;
+    --font-body:"Barlow",system-ui,sans-serif;
+    --warn:#a5751f; --hot:#b3402e;
+    --ease-out:cubic-bezier(.16,1,.3,1);
+  }
+  [data-theme="dark"]{
+    --color-bg:#0a0e14; --color-surface:#111823; --color-text:#cdd8e4;
+    --color-divider:color-mix(in srgb,#cdd8e4 15%,transparent);
+    --color-accent:#2dd4bf; --color-accent-100:color-mix(in srgb,#2dd4bf 14%,transparent);
+    --color-accent-600:#45e6d1; --color-accent-700:#4fdecb; --color-accent-800:#9bf0e4;
+    --warn:#e0a84f; --hot:#ff6a55;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font-body);font-size:15px;line-height:1.55;background:var(--color-bg);color:var(--color-text);text-wrap:pretty}
+  a{color:var(--color-accent);text-decoration:none}
+  b{font-weight:700;color:var(--color-text)}
+  figure{margin:0}
+  :focus{outline:none}
+  :focus-visible{outline:2px solid var(--color-accent);outline-offset:2px}
+  ::selection{background:color-mix(in srgb,var(--color-accent) 30%,transparent)}
+
+  .blueprint{position:relative;border:1px solid var(--color-divider);border-radius:0}
+  .blueprint>.corner{position:absolute;width:11px;height:11px;color:color-mix(in srgb,var(--color-text) 55%,transparent)}
+  .blueprint>.corner::before,.blueprint>.corner::after{content:"";position:absolute;background:currentColor}
+  .blueprint>.corner::before{left:5px;top:0;width:1px;height:100%}
+  .blueprint>.corner::after{top:5px;left:0;width:100%;height:1px}
+  .blueprint>.corner.tl{top:-6px;left:-6px}
+  .blueprint>.corner.tr{top:-6px;right:-6px}
+  .blueprint>.corner.bl{bottom:-6px;left:-6px}
+  .blueprint>.corner.br{bottom:-6px;right:-6px}
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(24px,4.4vw,56px)}
+  .top{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px clamp(24px,4.4vw,56px);border-bottom:1px solid var(--color-divider);background:color-mix(in srgb,var(--color-bg) 84%,transparent);backdrop-filter:blur(9px)}
+  .back{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--color-text);display:inline-flex;align-items:center;gap:9px}
+  .back:hover{color:var(--color-accent)}
+  .theme-toggle{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--color-divider);background:transparent;color:var(--color-text);cursor:pointer;transition:border-color .18s,color .18s;flex:none}
+  .theme-toggle:hover{border-color:var(--color-accent);color:var(--color-accent)}
+  .theme-toggle svg{width:16px;height:16px;stroke-width:1.5}
+  .theme-toggle .ic-sun{display:none}
+  [data-theme="dark"] .theme-toggle .ic-sun{display:block}
+  [data-theme="dark"] .theme-toggle .ic-moon{display:none}
+
+  .intro{padding:52px 0 8px}
+  .kick{font-family:var(--font-heading);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent-700)}
+  h1{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;font-size:clamp(34px,5vw,58px);line-height:1.0;letter-spacing:.005em;margin:12px 0 0;color:var(--color-text)}
+  [data-theme="dark"] h1{color:#eef4fb}
+  .lead{font-size:clamp(15px,1.6vw,17.5px);line-height:1.6;max-width:68ch;margin:20px 0 0;color:color-mix(in srgb,var(--color-text) 82%,transparent)}
+
+  .plate{position:relative;margin:34px 0 8px;padding:clamp(18px,2.6vw,30px)}
+  .plate-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 18px}
+  .plate-title{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;font-size:21px;letter-spacing:.01em;margin:4px 0 0;color:var(--color-text)}
+  [data-theme="dark"] .plate-title{color:#eef4fb}
+
+  .stage{display:grid;grid-template-columns:1fr 300px;gap:0;border:1px solid var(--color-divider)}
+  @media (max-width:900px){.stage{grid-template-columns:1fr}}
+  #gridCanvas{display:block;width:100%;height:520px;background:color-mix(in srgb,var(--color-text) 2.5%,transparent)}
+  @media (max-width:760px){#gridCanvas{height:400px}}
+  .qside{border-left:1px solid var(--color-divider);display:flex;flex-direction:column;min-height:0}
+  @media (max-width:900px){.qside{border-left:none;border-top:1px solid var(--color-divider)}}
+  .qside-hd{padding:10px 14px;border-bottom:1px solid var(--color-divider);font-family:var(--font-heading);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent);display:flex;justify-content:space-between}
+  .qlist{overflow-y:auto;max-height:520px;flex:1}
+  @media (max-width:760px){.qlist{max-height:320px}}
+  .qrow{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:7px 14px;border-bottom:1px solid var(--color-divider);font-size:12px}
+  .qrow.you{background:color-mix(in srgb,var(--color-accent) 12%,transparent)}
+  .qrow.cascade{background:color-mix(in srgb,var(--warn) 14%,transparent)}
+  .qrow .qn{font-family:var(--font-heading);font-weight:600;color:color-mix(in srgb,var(--color-text) 45%,transparent);font-size:10.5px}
+  .qrow .qb{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .qrow .qbus{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qrow .qmeta{font-size:10.5px;color:color-mix(in srgb,var(--color-text) 55%,transparent);text-transform:uppercase;letter-spacing:.03em}
+  .qchip{font-family:var(--font-heading);font-weight:600;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;padding:2px 6px;white-space:nowrap}
+  .qchip.fit{color:var(--color-accent-700);border:1px solid var(--color-accent-700)}
+  .qchip.blk{color:var(--hot);border:1px solid var(--hot)}
+
+  .ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:14px}
+  .seg{display:flex;flex-wrap:wrap;border:1px solid var(--color-divider);max-width:100%}
+  .segbtn{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:11.5px;padding:8px 12px;background:transparent;color:color-mix(in srgb,var(--color-text) 62%,transparent);border:0;cursor:pointer;transition:background .18s,color .18s;white-space:nowrap}
+  .segbtn + .segbtn{border-left:1px solid var(--color-divider)}
+  .segbtn:hover{background:color-mix(in srgb,var(--color-accent) 10%,transparent);color:var(--color-accent-700)}
+  .segbtn[aria-pressed="true"]{background:var(--color-accent);color:var(--color-bg)}
+  .lab{display:flex;align-items:center;gap:9px;font-family:var(--font-heading);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent)}
+  .lab b{font-size:13px;color:var(--color-text);font-feature-settings:"tnum" 1;min-width:56px}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:150px;height:22px;background:transparent;cursor:ew-resize;border:0;margin:0;min-width:0}
+  input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--color-divider)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-5.5px;border-radius:0;background:var(--color-accent);border:1px solid var(--color-accent-700)}
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:0;background:var(--color-accent);border:1px solid var(--color-accent-700)}
+  input[type=range]::-moz-range-track{height:2px;background:var(--color-divider)}
+  input[type=range]:focus-visible{outline:2px solid var(--color-accent);outline-offset:4px}
+
+  .verdict-box{border:1px solid var(--color-divider);padding:16px 18px;margin-top:14px}
+  .verdict{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:16px;color:color-mix(in srgb,var(--color-text) 65%,transparent)}
+  .verdict[data-v="ok"]{color:var(--color-accent-700)}
+  .verdict[data-v="no"]{color:var(--hot)}
+  .verdict-detail{font-size:13.5px;line-height:1.6;margin:7px 0 0;color:color-mix(in srgb,var(--color-text) 75%,transparent)}
+  .cascade-box{border:1px dashed var(--warn);padding:12px 14px;margin-top:10px;font-size:13px;line-height:1.55;color:color-mix(in srgb,var(--color-text) 85%,transparent)}
+  .cascade-box b{color:var(--warn)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--color-divider);border:1px solid var(--color-divider);margin-top:14px}
+  .stat{background:var(--color-bg);padding:10px 12px}
+  .stat .k{display:block;font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-family:var(--font-heading);font-weight:600;color:color-mix(in srgb,var(--color-text) 50%,transparent);margin-bottom:2px}
+  .stat .v{font-family:var(--font-heading);font-weight:600;font-size:18px;font-feature-settings:"tnum" 1;color:var(--color-text);white-space:nowrap}
+  @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+  .legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-family:var(--font-heading);font-weight:600;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--color-text) 55%,transparent)}
+  .legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px}
+
+  .story{padding:34px 0 8px}
+  .story-text{font-size:14.5px;line-height:1.66;max-width:74ch;margin:16px 0 0;color:color-mix(in srgb,var(--color-text) 80%,transparent)}
+
+  .how{padding:30px 0 10px}
+  .how p{font-size:14px;line-height:1.64;max-width:74ch;color:color-mix(in srgb,var(--color-text) 76%,transparent)}
+  .how code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:color-mix(in srgb,var(--color-text) 6%,transparent);padding:1px 5px}
+  .how table{border-collapse:collapse;margin-top:14px;font-size:13px;width:100%;max-width:74ch}
+  .how th,.how td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--color-divider)}
+  .how th{font-family:var(--font-heading);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:11px;color:color-mix(in srgb,var(--color-text) 55%,transparent)}
+
+  .foot{font-family:var(--font-heading);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:color-mix(in srgb,var(--color-text) 48%,transparent);border-top:1px solid var(--color-divider);margin-top:44px;padding:24px 0 56px;display:flex;flex-wrap:wrap;gap:8px 26px}
+  .foot a{color:inherit}
+  .foot a:hover{color:var(--color-accent)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  /* dense segmented buttons read fine at desktop pointer precision but sit
+     under the ~40-44px touch-target guideline for a finger — widen the hit
+     area on phones without changing how the control looks otherwise. */
+  @media (max-width:640px){.segbtn{min-height:42px;display:inline-flex;align-items:center;justify-content:center;padding:0 14px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="back" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" style="width:15px;height:15px;stroke-width:1.6"><path d="M15 18l-6-6 6-6"/></svg>Headroom</a>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+    <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>
+    <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <span class="kick">Headroom, part two · same synthetic system</span>
+    <h1>The interconnection queue</h1>
+    <p class="lead">Headroom answers one question: can this bus host your datacenter right now? This page asks a harder one: <b>what happens to the twenty projects already waiting</b> when you show up? Nationally, the median project now waits <b>5.1 years</b> from request to commercial operation — and of everything that has asked to connect since 2000, only <b>13%</b> ever got built; <b>75%</b> simply withdrew (LBNL, <a href="https://emp.lbl.gov/queues" target="_blank" rel="noopener">Queued Up: 2026 Edition</a>). Position determines outcome as much as physics does.</p>
+  </section>
+
+  <figure class="plate blueprint">
+    <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+    <figcaption class="plate-head">
+      <div>
+        <span class="kick">Piedmont &amp; Coastal — twenty projects already in line</span>
+        <h2 class="plate-title">Drop your request behind the queue</h2>
+      </div>
+    </figcaption>
+    <div class="stage">
+      <canvas id="gridCanvas" aria-label="Interactive transmission network diagram with a queue of waiting interconnection requests. Click a substation to add your request behind everyone already there."></canvas>
+      <div class="qside">
+        <div class="qside-hd"><span>Queue, in arrival order</span><span id="qCount">—</span></div>
+        <div class="qlist" id="qList"></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--color-accent)"></i>Loaded &lt; 80%</span>
+      <span><i style="background:var(--warn)"></i>80–98%</span>
+      <span><i style="background:var(--hot)"></i>At limit</span>
+      <span>ring = how many projects already queued at that bus</span>
+    </div>
+    <div class="ctrl">
+      <label class="lab">Request <input id="mwSlider" type="range" min="50" max="500" step="25" value="200"> <b id="mwVal">200 MW</b></label>
+      <div class="seg">
+        <button type="button" class="segbtn" id="serialToggle" aria-pressed="true">Serial (pre-2023)</button>
+        <button type="button" class="segbtn" id="clusterToggle" aria-pressed="false">Cluster (FERC 2023)</button>
+      </div>
+      <div class="seg">
+        <button type="button" class="segbtn" id="n1Toggle" aria-pressed="true">N-1 security: on</button>
+        <button type="button" class="segbtn" id="resetBtn">Reset</button>
+      </div>
+    </div>
+    <div class="verdict-box">
+      <div class="verdict" id="verdict" data-v="">No request placed</div>
+      <p class="verdict-detail" id="verdictDetail"></p>
+      <div class="cascade-box" id="cascadeBox" style="display:none"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="k">Total MW queued</span><span class="v" id="stTotal">—</span></div>
+      <div class="stat"><span class="k">Blocked, need upgrades</span><span class="v" id="stBlocked">—</span></div>
+      <div class="stat"><span class="k">Distinct upgrades triggered</span><span class="v" id="stUpgrades">—</span></div>
+      <div class="stat"><span class="k">Your queue position</span><span class="v" id="stPos">—</span></div>
+      <div class="stat"><span class="k">Your allocated cost</span><span class="v" id="stCost">—</span></div>
+      <div class="stat"><span class="k">Your study wait</span><span class="v" id="stWait">—</span></div>
+    </div>
+  </figure>
+
+  <section class="story">
+    <span class="kick">The concepts</span>
+    <div class="seg" style="margin-top:14px">
+      <button type="button" class="segbtn story-chip" data-s="order" aria-pressed="true">Why order matters</button>
+      <button type="button" class="segbtn story-chip" data-s="ferc" aria-pressed="false">Serial vs. cluster</button>
+      <button type="button" class="segbtn story-chip" data-s="cost" aria-pressed="false">Who pays for an upgrade</button>
+      <button type="button" class="segbtn story-chip" data-s="synthetic" aria-pressed="false">What's real here</button>
+    </div>
+    <p class="story-text" id="storyText">Headroom is not fixed — it is whatever is left after everyone ahead of you in line is treated as already connected. The same 200 MW request that fits today might not have fit a year ago, and might not fit a year from now, purely because of who else asked first. Watch the queue list: projects near the bottom are not smaller or worse, they are just later.</p>
+  </section>
+
+  <section class="how">
+    <span class="kick">How it's computed</span>
+    <p style="margin-top:14px">Every entry in the queue — the twenty already waiting, plus yours — is processed in arrival order through the exact same <code>headroom()</code> screen as the root Headroom sandbox: B-θ DC power flow, PTDF sensitivities, N-1 contingency sweep. Each request either fits (and its MW is added to the network before the next request is screened) or is blocked, in which case the tool sizes the smallest line-rating increase that would clear it — an exact closed-form calculation from the same sensitivity used to screen it, not a search — and prices it at <b>$220/kW</b>, the median LBNL-reported cost of a completed non-ISO interconnection upgrade, 2018–2024 vintage (real projects range roughly $90/kW to $670/kW depending on ISO and outcome — one flat figure trades that range for legibility).</p>
+    <p>The <b>Serial / Cluster</b> toggle is the one real policy lever in US interconnection reform. Serial (the historical default almost everywhere) studies requests strictly in order: whoever's study completes first pays the full cost of any shared upgrade, even though everyone else stuck behind the same constraint benefits from it for free once it exists. Cluster studies — the core of <b>FERC Order 2023</b>, effective May 2024 — study everyone currently blocked on the same constraint together and split one upgrade's cost across the group. Flip the toggle on a blocked request and watch your allocated cost drop. The wait-time improvement shown is modeled, not measured — LBNL's own 2026 report calls it "too early to measure" the reform's actual effect on cycle time; early results are mixed (FERC ordered PJM to redo its compliance plan in July 2025).</p>
+    <table>
+      <tr><th>Mode</th><th>Cost allocation</th><th>Study time</th></tr>
+      <tr><td>Serial</td><td>100% to whoever triggers the study</td><td>~5.1 yrs median, request to operation (LBNL, 2025 cohort)</td></tr>
+      <tr><td>Cluster</td><td>split across everyone sharing the constraint</td><td>modeled improvement — reform's intent, not yet a verified outcome</td></tr>
+    </table>
+    <p>This is the public, synthetic cousin of the screening platform I built at Duke Energy — same math, same repo as <a href="../index.html">Headroom</a>, extended here with the part that actually eats the years: <a href="https://github.com/bpachter/headroom/tree/main/queue">order, backlog, and who pays</a>. Queue statistics: <a href="https://emp.lbl.gov/queues" target="_blank" rel="noopener">LBNL, Queued Up: 2026 Edition</a>.</p>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 Benjamin Pachter</span>
+    <a href="https://github.com/bpachter/headroom">Source + tests</a>
+    <a href="../index.html">Headroom</a>
+    <a href="https://bpachter.github.io/case-studies.html">Case studies</a>
+    <a href="https://bpachter.github.io/">Portfolio</a>
+    <span>All data synthetic; queue statistics cited from LBNL "Queued Up"</span>
+  </footer>
+</div>
+
+<script src="../network.js"></script>
+<script src="../engine.js"></script>
+<script src="queue-network.js"></script>
+<script src="queue-engine.js"></script>
+<script>
+  (function(){
+    var root=document.documentElement;
+    var t=document.getElementById('themeToggle');
+    if(t)t.addEventListener('click',function(){
+      var d=root.getAttribute('data-theme')==='dark';
+      if(d)root.removeAttribute('data-theme');else root.setAttribute('data-theme','dark');
+      try{localStorage.setItem('bp-theme',d?'light':'dark');}catch(e){}
+    });
+  })();
+</script>
+<script src="queue-app.js"></script>
+</body>
+</html>

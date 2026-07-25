@@ -1,0 +1,265 @@
+{
+  "_meta": {
+    "purpose": "Real, citable public statistics on US electric-grid interconnection queue dynamics, gathered to calibrate the queue-behavior mechanics of the Headroom project (github.com/bpachter/headroom). The 14-bus network topology in Headroom remains synthetic/invented; only the QUEUE DYNAMICS (timing, withdrawal rates, cost escalation, backlog growth) are grounded in these real figures, mirroring how the companion project 'Drawdown' grounded its gas-market model in real EIA data.",
+    "primary_source": "Lawrence Berkeley National Laboratory (LBNL), 'Queued Up: 2026 Edition — Characteristics of Power Plants Seeking Transmission Interconnection As of the End of 2025' (June 2026), authored by Joseph Rand, Anna Cheyette, Chris Talley, Steven Zhang, Will Gorman, Ryan Wiser, Joachim Seel, Seongeun Jeong, Fritz Kahrl. Data collection led by Interconnection.fyi. Covers 7 ISO/RTOs + 50 non-ISO balancing authorities (~98% of installed U.S. generating capacity).",
+    "retrieved": "2026-07-25"
+  },
+
+  "capacity_in_queue": {
+    "headline": "As of year-end 2025, ~8,244 active projects representing 2,061 GW of generation and storage capacity were seeking grid interconnection across the U.S. (1,312 GW generation + 749 GW storage per the report's own headline framing; note the 2,061 GW figure is the report's reconciled 'active capacity' total across all resource types including storage).",
+    "total_active_capacity_gw": 2061,
+    "total_active_projects": 8244,
+    "year": 2025,
+    "yoy_change": "First decrease in total active queue capacity in years: -10% vs. 2024 (2,290 GW -> 2,061 GW), driven by withdrawals (756 GW) outpacing new requests (603 GW) for the second year running.",
+    "by_resource_type_gw_2025": {
+      "solar": {"gw": 773, "yoy_change_pct": -19},
+      "storage": {"gw": 749, "yoy_change_pct": -16},
+      "wind": {"gw": 220, "yoy_change_pct": -19},
+      "gas": {"gw": 253, "yoy_change_pct": 86},
+      "nuclear": {"gw": 10, "note": "modest but growing"},
+      "geothermal": {"gw": 5, "note": "modest but growing"},
+      "hybrid_note": "418 GW of hybrid (co-located) plants are active excluding their storage component; nearly half of all active solar and storage capacity is in hybrid configurations."
+    },
+    "five_year_trend_total_active_gw": {
+      "2021": 962,
+      "2022": 1371,
+      "2023": 2041,
+      "2024": 2290,
+      "2025": 2061
+    },
+    "scale_comparison": "Active queue capacity (2,061 GW) is significantly larger than the entire installed U.S. power plant fleet (1,374 GW as of Dec. 2025, EIA-860) — i.e., ~1.5x the currently installed fleet is sitting in interconnection queues.",
+    "annual_flow_2025": {
+      "starting_active_2024_gw": 2290,
+      "new_requests_added_2025_gw": 603,
+      "reached_operational_2025_gw": 53,
+      "withdrawn_2025_gw": 756,
+      "ending_active_2025_gw": 2061,
+      "note": "Annual throughput rate (capacity actually reaching commercial operation / starting active capacity) was just ~2% in 2025."
+    },
+    "source": "https://emp.lbl.gov/queues (Queued Up: 2026 Edition PDF, slides 4, 11-18)",
+    "source_pdf": "https://emp.lbl.gov/sites/default/files/2026-06/Queued%20Up%202026%20Edition.pdf"
+  },
+
+  "time_in_queue": {
+    "headline": "Median time from interconnection request (IR) to commercial operation (COD) for projects reaching COD in 2025 was 61 months (~5.1 years) — up from 22 months in 2008 and 36 months in 2015. Time-in-queue has more than doubled over the past decade and roughly tripled since 2008.",
+    "median_months_by_year_ir_to_cod": {
+      "2008": 22,
+      "2015": 36,
+      "2020": 46,
+      "2024": 62,
+      "2025": 61
+    },
+    "trend_note": "Duration rose steadily 2005-2025 with an uptick then a slight pullback in 2025 (61 vs 62 months in 2024), but remains historically very high. Slide 55 of the report also frames this as: <2 years median for projects built 2004-2008, >4 years for 2019-2024, and 5 years for projects built in 2025.",
+    "sub_phase_breakdown": {
+      "ir_to_interconnection_agreement_ia_median_months_2025": 45,
+      "ir_to_ia_median_months_2008": 15,
+      "ia_to_cod_median_months_2025": 31,
+      "ia_to_cod_median_months_2008": 21,
+      "note": "So the post-agreement construction/procurement phase (IA-to-COD) has also lengthened (21 -> 31 months), not just the pre-agreement study phase."
+    },
+    "by_project_size_ir_to_cod_months": {
+      "under_5_mw": 20,
+      "5_to_20_mw": 34,
+      "20_to_50_mw": "~49 (median, rises steeply above the 20 MW FERC small/large generator interconnection procedure threshold)",
+      "100_to_200_mw": 54,
+      "200_plus_mw": 59
+    },
+    "by_region_ir_to_cod_2018_2025_median_months": {
+      "CAISO": 80,
+      "NYISO": 65,
+      "PJM": 59,
+      "SPP": 51,
+      "MISO": 57,
+      "Southeast_non_ISO": 48,
+      "ERCOT": 45,
+      "West_non_ISO": 35
+    },
+    "by_resource_type_ir_to_cod_2018_2025_median_months": {
+      "solar_plus_battery_hybrid": 67,
+      "solar": 60,
+      "wind": 56,
+      "battery": 44,
+      "gas": 39
+    },
+    "fastest_slowest_note": "ERCOT and the non-ISO West/Southeast regions process interconnection agreements notably faster than FERC-jurisdictional ISOs; CAISO is typically the slowest.",
+    "source": "https://emp.lbl.gov/queues (Queued Up: 2026 Edition PDF, slides 4, 40-54)"
+  },
+
+  "completion_withdrawal_rates": {
+    "headline": "Only ~13% of capacity (19% of individual projects) that requested interconnection between 2000-2020 had reached commercial operation by the end of 2025. 75% of that capacity had been withdrawn; the remaining ~10-13% is still active/suspended in queue.",
+    "capacity_weighted_completion_rate_2000_2020_cohort_pct": 13,
+    "project_count_completion_rate_2000_2020_cohort_pct": 19,
+    "withdrawal_rate_capacity_2000_2020_cohort_pct": 75,
+    "still_active_or_suspended_pct": "~10-12 (residual)",
+    "trend_note": "This is a marked decline from historically-cited figures of ~20-30% completion — the current (2026 edition) figure of 13% capacity-weighted completion is LOWER than older LBNL editions reported for earlier cohorts, reflecting worsening queue throughput even as more time has elapsed for older cohorts to resolve.",
+    "post_agreement_withdrawal": "Completing interconnection studies and signing an interconnection agreement (IA) does not guarantee completion: 41% of capacity that signed IAs from 2000-2022 had withdrawn by end of 2025 (43% reached operation, 15% still active, 1% suspended).",
+    "completion_rate_by_resource_type_capacity_weighted_2000_2020": {
+      "hydro": 29,
+      "nuclear": 18,
+      "gas": 17,
+      "wind": 16,
+      "solar": 11,
+      "solar_plus_battery_hybrid": 9,
+      "battery_standalone": 7,
+      "geothermal": 7
+    },
+    "completion_rate_by_region_capacity_weighted_2000_2020": {
+      "ERCOT": 24,
+      "ISO_NE": 18,
+      "MISO": 14,
+      "SPP": 14,
+      "PJM": 13,
+      "Southeast_non_ISO": 12,
+      "West_non_ISO": 10,
+      "CAISO": 8
+    },
+    "completion_rate_by_region_by_project_count_2000_2020": {
+      "ERCOT": 30,
+      "ISO_NE": 27,
+      "NYISO": 19,
+      "PJM": 20,
+      "MISO": 18,
+      "SPP": 16,
+      "Southeast_non_ISO": 16,
+      "West_non_ISO": 18,
+      "CAISO": 12,
+      "note": "Only ERCOT and ISO-NE exceed 25% completion when measured by number of requests rather than capacity."
+    },
+    "withdrawal_study_phase_2025": "The majority (~65%) of 2025 withdrawals occurred during the cluster/system-impact-study phase, versus more historically spread-out withdrawal timing in the 2004-2024 period — consistent with reforms front-loading the 'weeding out' of non-viable projects earlier in the process.",
+    "source": "https://emp.lbl.gov/queues (Queued Up: 2026 Edition PDF, slides 4, 36-39, 55)"
+  },
+
+  "network_upgrade_costs": {
+    "headline": "Interconnection-related network upgrade costs have risen substantially and are the primary driver of both cost escalation and withdrawal. For non-ISO balancing authorities (2018-2024 vintage): completed projects averaged $194/kW total interconnection cost, active (in-study) projects $294/kW, and withdrawn projects $671/kW — the gap is a strong selection effect (projects assigned high costs tend to withdraw).",
+    "caveat": "LBNL does not publish a single unified $/kW figure across all ISOs in the main Queued Up report; interconnection cost data are collected and published separately (emp.lbl.gov/interconnection_costs) with different regional studies covering different ISOs/BAs and time windows. Figures below are drawn from the most current (Feb 2026) LBNL cost report covering 5 non-ISO balancing authorities (PacifiCorp, BPA, Duke Carolinas/Progress/Florida) plus prior ISO-specific studies (PJM, MISO, SPP, NYISO, ISO-NE, CAISO).",
+    "by_queue_status_2018_2024_usd_per_kw": {
+      "operational_or_complete": 194,
+      "active_in_study": 294,
+      "withdrawn": 671
+    },
+    "iso_vs_non_iso_2018_2024": {
+      "note": "Costs are systematically higher in the 5 non-ISO balancing authorities sampled than in the 5 ISOs compared (roughly double for completed projects). Network upgrade costs (not point-of-interconnection/attachment-facility costs) explain most of the difference.",
+      "non_iso_completed_approx_usd_per_kw": 190,
+      "iso_completed_approx_usd_per_kw": 90,
+      "non_iso_withdrawn_approx_usd_per_kw": 660,
+      "iso_withdrawn_approx_usd_per_kw": 450
+    },
+    "historical_trend_non_iso_baseline": "Costs for 'complete' projects have remained roughly stable in some regions and grown substantially in others since the early 2000s; network upgrade costs (as opposed to point-of-interconnection costs) are described as 'the primary driver of recent cost increases, especially among withdrawing projects.'",
+    "by_resource_type_2018_2024_usd_per_kw_non_iso_sample": {
+      "gas_all": 150,
+      "gas_note": "no recent (2018-2024) gas completions in this non-ISO sample",
+      "solar_all": 509,
+      "solar_complete": 216,
+      "land_based_wind_all": 504,
+      "land_based_wind_complete": 103,
+      "storage_all": 437,
+      "storage_complete": 151
+    },
+    "by_project_size_2018_2024_usd_per_kw": {
+      "small_projects": 763,
+      "very_large_projects": 243,
+      "note": "Absolute interconnection costs rise with project size, but per-kW costs fall (economies of scale)."
+    },
+    "by_interconnection_service_type_usd_per_kw": {
+      "NRIS_firmer_service": 467,
+      "NRIS_network_cost_component": 133,
+      "ERIS_lighter_service": 353,
+      "ERIS_network_cost_component": 50,
+      "note": "Firmer interconnection service (Network Resource Interconnection Service) comes with substantially greater network upgrade cost exposure than the lighter Energy Resource Interconnection Service."
+    },
+    "prior_iso_specific_figures_2020_2022_vintage": {
+      "PJM_median_complete_project_usd_per_kw": "grew from $18/kW (2000-2019) to $30/kW (2020-2022)",
+      "PJM_network_upgrade_cost_usd_per_kw": 71,
+      "MISO_network_upgrade_cost_usd_per_kw": 57,
+      "all_regions_avg_network_upgrade_cost_2010_2019_usd_per_kw": 11,
+      "all_regions_avg_network_upgrade_cost_2020_2022_usd_per_kw": 23,
+      "note": "Network upgrade costs now make up ~40% of total interconnection costs for the most recent completed projects in these earlier ISO-specific studies (PJM/MISO/SPP/NYISO/ISO-NE/CAISO, published 2022-2023, covering studies through ~2023)."
+    },
+    "related_finding_joule_2024_paper": "A companion peer-reviewed LBNL analysis (Gorman et al., 'Grid connection barriers to renewable energy deployment in the United States,' Joule, Dec. 2024) found interconnection costs much greater for withdrawn ($373/kW) than completed ($73/kW) projects, that a quarter of projects had costs under $25/kW while a quarter exceeded 10x that, and that time-to-connect grew ~70% over the prior decade alongside an ~80% withdrawal rate in that dataset.",
+    "sources": [
+      "https://eta-publications.lbl.gov/sites/default/files/2026-02/lbnl_2026.02.23_ba_interconnection_costs.pdf",
+      "https://emp.lbl.gov/interconnection_costs",
+      "https://www.cell.com/joule/fulltext/S2542-4351(24)00503-8"
+    ]
+  },
+
+  "regional_queue_sizes": {
+    "headline": "By active capacity, the non-ISO West is the largest queue region (567 GW), followed by ERCOT (408 GW) and MISO (382 GW). By count of active requests, MISO (1,646) and ERCOT (1,527) lead. ERCOT's queue is roughly 28x the size of the smallest major queue tracked (ISO-NE, ~15 GW) and PJM's queue, despite PJM's prominence in national discourse, is mid-pack by capacity though large by count.",
+    "year": 2025,
+    "active_capacity_gw_by_region": {
+      "West_non_ISO": 567,
+      "ERCOT": 408,
+      "MISO": 382,
+      "CAISO": 191,
+      "SPP": 171,
+      "Southeast_non_ISO": 153,
+      "PJM": 144,
+      "NYISO": 29,
+      "ISO_NE": 15
+    },
+    "active_project_count_by_region": {
+      "MISO": 1646,
+      "ERCOT": 1527,
+      "PJM": 1134,
+      "West_non_ISO": 1603,
+      "Southeast_non_ISO": 957,
+      "SPP": 683,
+      "CAISO": 432,
+      "NYISO": 190,
+      "ISO_NE": 72
+    },
+    "context_vs_installed_capacity_and_peak_load": "Active queue capacity exceeds installed capacity and peak load in most regions — e.g., the West's 567 GW active queue vs. ~185 GW installed capacity and ~90 GW peak load; ERCOT's 408 GW active queue vs. ~175 GW installed and ~90 GW peak load. This is not a resource-adequacy assessment since most queued capacity (especially solar/wind) will never be built.",
+    "interconnection_agreement_processing_2025": "CAISO and ERCOT each executed interconnection agreements (IAs) in 2025 summing to more than 50% of their respective peak load capacity — the highest processing intensity of any region. CAISO, ERCOT, SPP, and MISO all processed more IA capacity in 2025 than in any prior year.",
+    "note_on_composition": "Regional composition differs sharply: gas requests concentrate in MISO and the Southeast; solar is widespread but concentrated in the West; storage is highest in the West but growing fast in ERCOT and MISO; wind concentrates in the West, MISO, and ERCOT. Texas alone hosts at least 20% of national active capacity in gas, solar, storage, and wind.",
+    "source": "https://emp.lbl.gov/queues (Queued Up: 2026 Edition PDF, slides 13, 17-18, 26)"
+  },
+
+  "ferc_order_2023": {
+    "summary": "FERC Order No. 2023 (issued 2023, Docket RM22-14-000; compliance filings due May 2024) overhauled the generator interconnection process nationally. It replaced serial, first-come-first-served study processing with annual cluster (batch) studies conducted first-ready-first-served, so interdependent projects in the same geographic area are studied together rather than queued one after another. It raised the stakes for entering and staying in the queue: higher at-risk study deposits and escalating withdrawal penalties, and stricter site-control 'readiness' requirements (90% site control at interconnection request, 100% by the facilities-study stage) meant to filter out speculative projects before they consume study capacity. It imposed defined study timelines and reporting requirements on transmission providers with financial penalties for missing deadlines, required heatmap-style visualizations of available transmission headroom at points of interconnection, standardized affected-system-study procedures, gave storage/hybrid resources more flexible co-location and shared-point-of-interconnection rules, and required evaluation of grid-enhancing technologies (GETs) as alternatives to traditional network upgrades.",
+    "effective_compliance_deadline": "May 2024 (with some transmission providers granted extensions; American Electric Power among those requesting extended compliance deadlines).",
+    "status_2025_2026": "Implementation has been uneven and is still working through legacy backlogs accumulated before reform took effect. In July 2025 FERC ordered PJM to revise its Order 2023 compliance plan, finding PJM's framework did not fully meet the rule's requirements, and directed PJM to report by January 19, 2026 on progress. PJM's first reformed ('Transition Cycle') results came in through 2025-2026: it finalized new interconnection agreements and completed its first transition cycle in November 2025, and in May 2026 released results of its first fully reformed cycle -- 811 discrete projects requesting a combined 220 GW. PJM projects wait times of one to two years once the new cluster-based process is fully operational, versus the multi-year-plus backlog under the old serial process. Most ISOs (MISO, SPP, ISO-NE, NYISO, CAISO, non-ISO BAs) are implementing Order 2023 compliance alongside their own supplementary reforms (e.g., MISO's queue cap and automated study pilot cutting study timelines ~98% in testing; SPP's March 2026 Consolidated Planning Process; CAISO's Interconnection Process Enhancements and Cluster 16 opening October 2026). LBNL's own assessment (Queued Up 2026 edition) is cautious: 'it is too early to measure and assess [Order 2023's] full impact' since most of the underlying data in the report pre-dates the reforms, though LBNL notes 'early signs of improvement' emerging in select regions (e.g., record IA-processing volumes in CAISO, ERCOT, SPP, and MISO in 2025).",
+    "caveat": "ERCOT is not FERC-jurisdictional and is therefore not required to comply with Order 2023, though it has independently continued refining its 'Connect and Manage' interconnection model.",
+    "sources": [
+      "https://www.ferc.gov/media/e-1-order-2023-rm22-14-000",
+      "https://emp.lbl.gov/queues (Queued Up: 2026 Edition PDF, slides 10, 15, 69-71)",
+      "https://www.klgates.com/Order-No-2023-Interconnection-Reform-is-Finally-Here-9-7-2023",
+      "https://www.rtoinsider.com/136008-lbnl-interconnection-report-2026-signs-improvement/",
+      "https://www.power-eng.com/business/at-long-last-the-pjm-interconnection-queue-is-moving-again-now-what/"
+    ]
+  },
+
+  "ai_datacenter_connection": {
+    "headline": "Through 2025-2026, large-load (data center / hyperscaler) interconnection requests have become a first-order driver of queue and grid-planning stress in their own right, distinct from and largely uncounted in the generator/storage queue statistics above -- LBNL explicitly notes that Queued Up 'does not include load interconnection; there are separate queues for large loads and those are not included in this report.'",
+    "ercot": "ERCOT received roughly 198 GW of large-load interconnection applications in Q1 2026 alone, with about 86 GW of new load requests under active review -- a figure roughly equal to ERCOT's own current system peak load.",
+    "pjm": {
+      "colocation_dispute": "Data centers seeking to co-locate directly at power plants (bypassing the interconnection queue by connecting behind-the-meter) triggered a major PJM tariff fight. On December 18, 2025, FERC ordered PJM to establish clear colocation rules, creating three new transmission service options and reformed behind-the-meter generation rules -- a direct response to hyperscalers trying to route around the queue entirely.",
+      "capacity_shortfall": "PJM faces a projected capacity shortfall reaching an estimated 15 GW by 2030 as new large-load additions (data centers) outpace new generation connecting through the queue; a shortage could arrive as early as the 2026/2027 delivery year per PJM's 2025 long-term load forecast.",
+      "emergency_procurement": "In April 2026, PJM filed an emergency FERC proposal seeking authorization to procure 15 GW of new power supply on an expedited basis, entirely outside its normal interconnection queue process -- an acknowledgment that the standard queue cannot keep pace with data-center-driven load growth.",
+      "reliability_resource_initiative": "PJM's Reliability Resource Initiative (RRI), accepted by FERC in Feb 2026, fast-tracked 51 of 94 applicant projects (~9.3 GW / ~8,000 MW) outside the normal queue sequence specifically to address near-term demand growth, with studies completing by end of 2026."
+    },
+    "spp": "SPP launched an expedited 'HILLGA' generator-assessment process (sub-90-day turnaround) partly to accommodate the speed-to-market demands of large-load co-located generation and data-center-adjacent projects.",
+    "narrative_shift": "The 2025-2026 narrative marks a shift from generators alone waiting in queues to a two-sided bottleneck: hyperscalers now face their own multi-year large-load interconnection queues (separate from, but interacting with, the generation queues), and many are responding by trying to bypass the ISO queue altogether via behind-the-meter or co-located generation -- which is itself now the subject of new FERC-mandated tariff rules (PJM colocation order, Dec. 2025).",
+    "caveat": "Because large-load queues are tracked separately from (and far less systematically than) the generation queues LBNL analyzes, GW figures for data-center/large-load requests should be treated as more provisional and less standardized across ISOs than the LBNL generation-queue statistics elsewhere in this file.",
+    "sources": [
+      "https://www.ascendanalytics.com/blog/large-load-interconnection-queues-data-center-grid-access",
+      "https://www.whitecase.com/insight-alert/pjm-proposes-carve-out-new-services-co-located-data-centers",
+      "https://introl.com/blog/ferc-pjm-colocation-ruling-data-center-power-plant-guide-2025",
+      "https://introl.com/blog/pjm-grid-crisis-6gw-shortfall-data-center-power-2027",
+      "https://www.publicpower.org/periodical/article/ferc-accepts-pjm-proposal-tied-interconnection-queue",
+      "https://www.power-eng.com/business/at-long-last-the-pjm-interconnection-queue-is-moving-again-now-what/"
+    ]
+  },
+
+  "retrieved": "2026-07-25",
+
+  "notes": [
+    "The 2026 edition of Queued Up summarizes interconnection queue data only through end-of-year 2025; any developments since January 2026 (including the FERC PJM colocation order effects, PJM's Transition Cycle results, and SPP's Consolidated Planning Process launch) are not reflected in LBNL's core queue statistics and are sourced separately from news coverage.",
+    "LBNL's Queued Up report explicitly covers generation and storage interconnection to the transmission (bulk-power) grid only -- it excludes distribution-connected and behind-the-meter resources, and excludes load (large-load/data-center) interconnection entirely, which is tracked in separate, less standardized processes.",
+    "Regional methodology is not perfectly uniform: not all balancing authorities report interconnection-agreement dates, withdrawal dates, or commercial-operation dates with the same completeness (e.g., IA-date completeness ranges from 9% populated in PJM to 98% in SPP per the report's own data-gap table), so time-in-queue and completion-rate figures for any single region should be read as directionally reliable but not perfectly comparable across regions.",
+    "Network upgrade cost figures are especially heterogeneous: they come from several distinct LBNL studies covering different ISOs/BAs and different study-vintage windows (2010-2019, 2018-2024, 2020-2022, etc.), collected via labor-intensive manual extraction from individual interconnection-study PDFs (not a single standardized dataset), and quoted costs are preliminary study-stage estimates rather than final settled interconnection-agreement costs -- treat $/kW figures as order-of-magnitude calibration inputs, not precise universal constants.",
+    "Completion/withdrawal rates are cohort-based (e.g., 'requests submitted 2000-2020, status as of end of 2025') and mechanically improve over time as more projects in a cohort resolve one way or the other; very recent request-year cohorts will show artificially low completion rates simply because they haven't had time to reach commercial operation yet. Use the 2000-2020 cohort figures (13% capacity-weighted completion, 75% withdrawal) as the headline, not any single-year cohort.",
+    "Some secondary/news sources encountered during research cited a higher aggregate backlog figure ('2,200 GW') for 2025-2026 than LBNL's own reconciled 2,061 GW active-capacity total; this is likely due to rounding, a different snapshot date, or inclusion of suspended/other categories, and the LBNL primary-source figure (2,061 GW active, or 2,290 GW including the prior year before the 2025 net decline) should be treated as authoritative over secondary paraphrases.",
+    "A PJM-specific secondary source cited an '8+ years' 2025 request-to-COD timeline for PJM, which is notably longer than LBNL's own PJM figures in this file (median ~59 months / ~5 years for 2018-2025 IA-to-COD cohorts); this discrepancy likely reflects different measurement windows (e.g., full historical backlog average vs. recent-cohort median) and both figures are retained here for transparency rather than reconciled.",
+    "All GW figures in the capacity_in_queue and regional_queue_sizes sections are nameplate/rated capacity as filed in interconnection requests, not probability-weighted or resource-adequacy-adjusted; LBNL explicitly cautions 'it is highly unlikely that all of this capacity will be built.'"
+  ]
+}
